@@ -45,9 +45,13 @@ export function Modal({ open, onClose, title, description, children, footer, ton
       aria-labelledby={`${id}-title`}
       aria-describedby={description ? `${id}-text` : undefined}
       onCancel={(e) => {
+        // A file picker inside that's cancelled says so too, and that bubbles up to here
+        if (e.target !== e.currentTarget) return;
         e.preventDefault();
         onClose();
       }}
+      // A form with method="dialog" closes it without asking
+      onClose={() => open && onClose()}
       onPointerDown={(e) => {
         if (!dismissible || e.target !== e.currentTarget) return;
         const box = e.currentTarget.getBoundingClientRect();

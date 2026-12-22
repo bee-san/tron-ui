@@ -99,6 +99,24 @@ describe("Dialog", () => {
   });
 });
 
+it("Dialog follows a form that closes it, but not a cancelled file picker inside it", () => {
+  const onClose = vi.fn();
+  const { rerender } = render(
+    <Dialog open onClose={onClose} title="Word lists">
+      <input type="file" aria-label="List" />
+    </Dialog>,
+  );
+  fireEvent(screen.getByLabelText("List"), new Event("cancel", { bubbles: true }));
+  expect(onClose).not.toHaveBeenCalled();
+  // What <form method="dialog"> does
+  const dialog = screen.getByRole("dialog");
+  fireEvent(dialog, new Event("close"));
+  expect(onClose).toHaveBeenCalledTimes(1);
+  rerender(<Dialog open={false} onClose={onClose} title="Word lists" />);
+  fireEvent(dialog, new Event("close"));
+  expect(onClose).toHaveBeenCalledTimes(1);
+});
+
 describe("AlertDialog", () => {
   it("starts on Cancel, and confirms", async () => {
     render(<Opener kind="alert" />);

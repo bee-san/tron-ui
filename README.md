@@ -45,7 +45,7 @@ The shadcn command copies a component, the files it needs and the stylesheets in
 npx shadcn@latest add https://bee-san.github.io/tron-ui/r/step-tree.json
 ```
 
-`r/all.json` has every component. By hand, copy the files you want from [`src`](src) and the [`css`](css) folder, and keep the folders as they are.
+`r/all.json` has every component. The font files aren't in there: copy [`css/fonts`](css/fonts) too, or leave `fonts.css` out and set `--tr-font-ui` and `--tr-font-mono` to fonts of your own. By hand, copy the files you want from [`src`](src) and the [`css`](css) folder, and keep the folders as they are.
 
 ### Without React
 
