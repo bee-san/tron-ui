@@ -121,3 +121,25 @@ export function corners(ribbon: readonly Point[]): Point[] {
     return !a || !b || (a[0] !== b[0] && a[1] !== b[1]);
   });
 }
+
+/** Where a name is written: its middle, its baseline and half its width. */
+export interface Label {
+  x: number;
+  y: number;
+  half: number;
+}
+const LINE = 18;
+
+/**
+ * The free baseline nearest to where a name wants to be. It can only be there, or right above
+ * or below a name already written, so there's a short list to choose from. With no room at all
+ * the names overlap.
+ */
+export function freeRow(names: readonly Label[], { x, y, half }: Label, height: number): number {
+  const near = names.filter((n) => Math.abs(n.x - x) < n.half + half);
+  return (
+    [y, ...near.flatMap((n) => [n.y - LINE, n.y + LINE])]
+      .filter((row) => row >= 12 && row <= height && near.every((n) => Math.abs(n.y - row) > LINE - 0.01))
+      .sort((a, b) => Math.abs(a - y) - Math.abs(b - y))[0] ?? y
+  );
+}

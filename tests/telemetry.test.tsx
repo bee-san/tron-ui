@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { BarChart, Connectors, Gauge, HexField, IdentityDisc, LightGrid, LineChart, SectorMap, Sparkline, Waveform } from "../src";
-import { Arena, corners } from "../src/lib/arena";
+import { Arena, corners, freeRow, seeded, type Label } from "../src/lib/arena";
 import { compact, niceTicks } from "../src/lib/chart";
 import { wavePath } from "../src/components/Waveform";
 import { scrollAway, scrollBack } from "./setup";
@@ -166,5 +166,43 @@ describe("the light cycle game", () => {
       [2, 0],
       [2, 2],
     ]);
+  });
+});
+
+describe("the riders' names", () => {
+  const apart = (a: Label, b: Label) => Math.abs(a.x - b.x) >= a.half + b.half || Math.abs(a.y - b.y) > 17.9;
+
+  it("find a row between two others at mid height, where stepping towards the middle never ended", () => {
+    const taken = [
+      { x: 50, y: 74, half: 30 },
+      { x: 50, y: 92, half: 30 },
+    ];
+    const y = freeRow(taken, { x: 50, y: 80, half: 30 }, 163);
+    for (const t of taken) expect(apart(t, { x: 50, y, half: 30 })).toBe(true);
+  });
+
+  it("stay where they are when nothing is in the way", () => {
+    expect(freeRow([{ x: 200, y: 80, half: 30 }], { x: 50, y: 80, half: 30 }, 163)).toBe(80);
+  });
+
+  it("never cover each other or leave the canvas while there's room", () => {
+    const random = seeded(7);
+    for (let game = 0; game < 3000; game++) {
+      const names: Label[] = [];
+      const h = 137 + random() * 300;
+      for (let i = 0; i < 4; i++) {
+        const name = { x: 40 + random() * 60, y: 14 + random() * (h - 20), half: 32 };
+        const y = freeRow(names, name, h);
+        expect(y).toBeGreaterThanOrEqual(12);
+        expect(y).toBeLessThanOrEqual(h);
+        for (const other of names) expect(apart(other, { ...name, y })).toBe(true);
+        names.push({ ...name, y });
+      }
+    }
+  });
+
+  it("overlap rather than hang when there's no room", () => {
+    const crowd = Array.from({ length: 6 }, (_, i) => ({ x: 20, y: 12 + i * 5, half: 30 }));
+    expect(freeRow(crowd, { x: 20, y: 20, half: 30 }, 40)).toBe(20);
   });
 });

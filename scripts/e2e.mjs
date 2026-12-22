@@ -31,7 +31,8 @@ async function check(name, run) {
   } catch (e) {
     problems.push(String(e.message ?? e));
   }
-  await page.close();
+  // A frozen page doesn't close either
+  await Promise.race([page.close(), wait(5000)]);
   if (problems.length) {
     failed++;
     console.log(`FAIL ${name}\n  ${[...new Set(problems)].join("\n  ")}`);
@@ -102,6 +103,23 @@ await check("the hero and the dashboard are there, and running", async (page) =>
   const b = await read();
   assert(a.lit > 500, `the arena is dark: ${a.lit} lit pixels`);
   assert(a.sum !== b.sum && a.clock !== b.clock && a.night !== b.night, `something stands still: ${JSON.stringify([a, b])}`);
+});
+
+await check("the match runs on at every size", async (page) => {
+  for (const [width, height, path] of [
+    [360, 740, ""],
+    [768, 1024, ""],
+    [390, 844, "components/"],
+  ]) {
+    await page.setViewport({ width, height });
+    await open(page, path);
+    await page.$eval(".tr-arena", (e) => e.scrollIntoView({ block: "center" }));
+    for (let i = 0; i < 12; i++) {
+      await wait(500);
+      const answer = await Promise.race([page.evaluate(() => true), wait(8000)]);
+      assert(answer, `/${path} froze at ${width} wide`);
+    }
+  }
 });
 
 await check("a breach raises the alarm, and Rinzler can be derezzed and brought back", async (page) => {

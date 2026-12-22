@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
-import { Arena, corners, type Point } from "../lib/arena";
+import { Arena, corners, freeRow, type Label, type Point } from "../lib/arena";
 import type { Tone, Vars } from "../lib/cx";
 import { useFrames, useOnScreen, useReducedMotion } from "../lib/motion";
 
@@ -162,7 +162,7 @@ export function LightGrid({ label, riders, running = true, speed = 16, seed = 19
 
     g.font = `600 12px ${token("font-ui") || "sans-serif"}`;
     g.textAlign = "center";
-    const names: [x: number, y: number, half: number][] = [];
+    const names: Label[] = [];
     for (const { p, rider } of heads) {
       const [x, y] = at(...p, WALL / 2);
       const c = color(rider.tone);
@@ -184,9 +184,8 @@ export function LightGrid({ label, riders, running = true, speed = 16, seed = 19
       g.fill();
       const half = g.measureText(rider.name).width / 2 + 5;
       const tx = Math.max(half, Math.min(w - half, x));
-      let ty = y < 34 ? y + 26 : y - 17;
-      while (names.some(([nx, ny, nh]) => Math.abs(nx - tx) < nh + half && Math.abs(ny - ty) < 18)) ty += ty > h / 2 ? -18 : 18;
-      names.push([tx, ty, half]);
+      const ty = freeRow(names, { x: tx, y: y < 34 ? y + 26 : y - 17, half }, h);
+      names.push({ x: tx, y: ty, half });
       g.fillStyle = token("sunken");
       g.globalAlpha = 0.78;
       g.fillRect(tx - half, ty - 12, half * 2, 17);
