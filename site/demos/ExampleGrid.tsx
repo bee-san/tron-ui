@@ -8,9 +8,9 @@ export default function Demo() {
       <ExampleGrid
         onPick={(e) => setPicked(e.label)}
         examples={[
-          { label: "A hash", text: "5f4dcc3b5aa765d61d8327deb882cf99" },
-          { label: "Morse code", text: ". -. -.. / --- ..-. / .-.. .. -. ." },
-          { label: "Base64", text: "RW5kIG9mIGxpbmUu" },
+          { label: "One program", text: "program:rinzler sector:7" },
+          { label: "Alarms since midnight", text: "level:alarm after:00:00" },
+          { label: "A light cycle’s route", text: "cycle:LC-04 show:route last:10min" },
         ]}
       />
       <p className="tr-muted">{picked ? `Picked: ${picked}` : "Nothing picked yet"}</p>

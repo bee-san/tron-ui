@@ -13,7 +13,7 @@ const axe = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.mi
 const live = process.argv[2];
 const server = live ? { url: live, close() {} } : await serve();
 const browser = await launch();
-const PAGES = { home: "", components: "components/", docs: "docs/", kit: "kit/" };
+const PAGES = { home: "", components: "components/", docs: "docs/" };
 const THEMES = ["legacy", "clu", "encom"];
 let failed = 0;
 let passed = 0;
@@ -151,7 +151,7 @@ await check("the theme switch changes the page, and the next page too", async (p
   await page.waitForFunction(() => document.documentElement.dataset.theme === "clu");
   // Fades over, so on a slow machine it can take a few frames
   await page.waitForFunction((was) => getComputedStyle(document.querySelector(".tr-btn--primary")).backgroundColor !== was, { timeout: 10_000 }, cyan);
-  for (const path of ["docs/", "kit/"]) {
+  for (const path of ["docs/", "components/"]) {
     await open(page, path);
     assert((await page.evaluate(() => document.documentElement.dataset.theme)) === "clu", `/${path} forgot`);
   }
@@ -189,10 +189,9 @@ await check("the motion switch stops everything, and is remembered", async (page
 await check("the text is there without JavaScript", async (page) => {
   await page.setJavaScriptEnabled(false);
   for (const [path, words] of [
-    ["", ["TRON UI", "Grid Control", "Watch log", "Ciphey kit", "npm i "]],
+    ["", ["TRON UI", "Grid Control", "Watch log", "Step Tree", "npm i "]],
     ["components/", ["Step Tree", "Light Grid", "@bee-san/tron-ui"]],
     ["docs/", ["Installation", "--tr-accent", "data-motion"]],
-    ["kit/", ["Text to identify", "Word lists"]],
   ]) {
     await page.goto(server.url + path);
     const text = await page.evaluate(() => document.body.textContent);
@@ -200,24 +199,70 @@ await check("the text is there without JavaScript", async (page) => {
   }
 });
 
-await check("the kit identifies an example, in React and without", async (page) => {
-  for (const [path, card] of [
-    ["", ".kit"],
-    ["kit/", ".kit-page"],
-  ]) {
-    await open(page, path);
-    await page.evaluate((c) => [...document.querySelectorAll(`${c} .tr-example`)].find((b) => b.textContent.includes("CTF")).click(), card);
-    await page.waitForFunction((c) => document.querySelector(`${c} .tr-result__value`)?.textContent === "flag{b1t_by_b1t_0n_th3_gr1d}", { timeout: 8000 }, card);
-    assert((await page.$$eval(`${card} .tr-node--path`, (all) => all.length)) === 3, `/${path}: the way isn't three boxes`);
-    const status = await page.$eval(".tr-history__open", (e) => e.textContent);
-    assert(status.includes("Base64 → Hexadecimal"), `/${path}: the history has ${status}`);
+await check("the pieces of a tool answer to clicks and keys", async (page) => {
+  await open(page, "components/");
+  const has = (selector, words) => page.waitForFunction((at, w) => document.querySelector(at)?.textContent.includes(w), { timeout: 8000 }, selector, words);
+  await page.click("#example-grid .tr-example");
+  await has("#example-grid .gallery__stage", "Picked: One program");
+
+  // Runs to the end by itself, and stops before it when asked
+  const send = "#composer .tr-btn--primary";
+  await page.click(send);
+  await page.waitForSelector("#composer [role=progressbar]");
+  await page.focus("#composer textarea");
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => !document.querySelector("#composer [role=progressbar]"));
+  await page.click(send);
+  await page.waitForSelector("#composer [role=progressbar]");
+  await page.waitForFunction(() => !document.querySelector("#composer [role=progressbar]"), { timeout: 15_000 });
+
+  const boxes = () => page.$$eval("#step-tree .tr-node", (all) => all.length);
+  assert((await page.$$eval("#step-tree .tr-node--path", (all) => all.length)) === 3, "the way isn't three boxes");
+  const before = await boxes();
+  await page.click("#step-tree .tr-node--group");
+  await page.waitForFunction(() => !document.querySelector("#step-tree .tr-node--group"));
+  assert((await boxes()) === before + 2, "the group didn't open");
+
+  await page.type("#history-list input[type=search]", "relay");
+  await page.waitForFunction(() => document.querySelectorAll("#history-list .tr-history__open").length === 1);
+  await has("#history-list .tr-history__open", "Loose relay");
+});
+
+await check("the HTML tabs look the same without React", async (page) => {
+  await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
+  await open(page, "components/");
+  const names = ["button", "token-field", "highlighter", "meter", "card", "theme-switcher", "composer", "example-grid", "result-card", "step-tree", "step-list", "history-list", "match-list", "verdict", "word-lists", "form"];
+  const parts = [];
+  for (const name of names) {
+    await page.evaluate((id) => [...document.querySelectorAll(`#${id} [role=tab]`)].find((t) => t.textContent === "HTML").click(), name);
+    await page.waitForFunction((id) => document.querySelector(`#${id} [role=tabpanel]:not([hidden]) pre`)?.textContent.startsWith("<"), {}, name);
+    parts.push(
+      await page.evaluate((id) => {
+        const stage = document.querySelector(`#${id} .gallery__stage`);
+        const { paddingLeft, paddingRight } = getComputedStyle(stage);
+        return {
+          id,
+          html: document.querySelector(`#${id} [role=tabpanel]:not([hidden]) pre`).textContent,
+          width: stage.clientWidth - Number.parseFloat(paddingLeft) - Number.parseFloat(paddingRight),
+          height: stage.firstElementChild.getBoundingClientRect().height,
+        };
+      }, name),
+    );
   }
-  const scripts = await page.evaluate(() => performance.getEntriesByType("resource").filter((r) => r.name.endsWith(".js")).map((r) => r.decodedBodySize));
-  assert(scripts.reduce((a, b) => a + b, 0) < 40_000, `the page without React loads ${scripts} bytes of script`);
+  // Only the two stylesheets and this site's line height for headings, and no script
+  await page.setContent(
+    `<!doctype html><html lang="en" data-theme="legacy"><head><title>Plain</title><link rel="stylesheet" href="${server.url}fonts.css"><link rel="stylesheet" href="${server.url}tron.css"><style>h3 { line-height: 1.3 }</style></head><body class="tr-root tr-crt"><main>${parts.map((p) => `<section data-part="${p.id}" style="width: ${p.width}px">${p.html}</section>`).join("")}</main></body></html>`,
+  );
+  // The layout asks for the fonts, so it comes first
+  await page.evaluate(() => document.body.offsetHeight && document.fonts.ready);
+  for (const { id, height } of parts) {
+    const now = await page.$eval(`[data-part="${id}"]`, (e) => e.firstElementChild.getBoundingClientRect().height);
+    assert(Math.abs(now - height) <= 1, `${id} is ${now} high, and ${height} with React`);
+  }
 });
 
 await check("the cut corners have a fallback", async (page) => {
-  await open(page, "kit/");
+  await open(page, "docs/");
   const old = await page.evaluate(async (url) => {
     const sheet = await (await fetch(url)).text();
     // The other branch, as a browser without corner-shape sees it

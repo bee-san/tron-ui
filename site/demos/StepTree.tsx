@@ -3,26 +3,26 @@ import { StepTree, type StepNode } from "@bee-san/tron-ui";
 
 const ROOT: StepNode = {
   id: "in",
-  name: "Input",
-  text: "VW1WNlpXUT0=",
+  name: "Fault",
+  text: "Beam 7 is dark",
   onPath: true,
   children: [
     {
-      id: "b1",
-      name: "Base64",
-      text: "UmV6ZWQ=",
+      id: "feed",
+      name: "Check the feed",
+      text: "480 V and steady",
       onPath: true,
       children: [
-        { id: "b2", name: "Base64", text: "Rezed", tag: "✓ Decoded", onPath: true, answer: true },
-        { id: "r2", name: "Reverse", text: "=QWZ6VmU" },
+        { id: "lens", name: "Check the lens", text: "Cracked at the rim", tag: "✓ Found", onPath: true, answer: true },
+        { id: "clock", name: "Check the clock", text: "Right to 2 ms" },
       ],
     },
-    { id: "r1", name: "Reverse", text: "=0TUXplNW1WV" },
-    { id: "c", name: "Caesar", text: "", group: [1, 2, 3].map((k) => ({ id: `c${k}`, name: "Caesar", text: "VW1WNlpXUT0=".replace(/[a-z]/gi, (c) => String.fromCharCode(c.charCodeAt(0) + k)), tag: `key ${k}` })) },
+    { id: "link", name: "Check the link", text: "No lost packets" },
+    { id: "swap", name: "Swap the emitter", text: "", group: [1, 2, 3].map((n) => ({ id: `swap${n}`, name: "Swap the emitter", text: "Still dark", tag: `no. ${n}` })) },
   ],
 };
 
 export default function Demo() {
-  const [selected, setSelected] = useState<string | null>("b2");
+  const [selected, setSelected] = useState<string | null>("lens");
   return <StepTree label="Steps" root={ROOT} selected={selected} onSelect={setSelected} />;
 }

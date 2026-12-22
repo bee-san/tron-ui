@@ -45,8 +45,8 @@ describe.each(themes)("the %s theme", (_, theme) => {
 });
 
 describe("the stylesheet", () => {
-  it("has every class the components and the plain page use", () => {
-    const files = [...readdirSync(path.join(root, "src/components")).map((f) => `src/components/${f}`), "site/kit/index.html", "site/kit/kit.ts"];
+  it("has every class the components use", () => {
+    const files = readdirSync(path.join(root, "src/components")).map((f) => `src/components/${f}`);
     const used = new Set(files.flatMap((f) => [...read(f).matchAll(/\btr-[a-z]+(?:__[a-z]+|--[a-z]+|-[a-z]+)*/g)].map((m) => m[0])));
     // Built from a prop, so only the start is in the source
     for (const variant of ["primary", "ghost", "s", "l", "icon"]) used.add(`tr-btn--${variant}`);

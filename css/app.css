@@ -1,5 +1,5 @@
 /* The pieces of a whole tool: page shell, text input, results, step tree, history, settings.
-   They are what the Ciphey site is made of, and all of them work without React. */
+   All of them work without React. */
 
 /* --- Shell --- */
 

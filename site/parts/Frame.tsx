@@ -8,10 +8,9 @@ const NAV = [
   { id: "home", path: "", label: "Overview" },
   { id: "components", path: "components/", label: "Components" },
   { id: "docs", path: "docs/", label: "Docs" },
-  { id: "kit", path: "kit/", label: "Plain HTML" },
 ] as const;
 
-/** The header, footer and root of every React page. */
+/** The header, footer and root of every page. */
 export function Frame({ page, children }: { page: (typeof NAV)[number]["id"]; children: ReactNode }) {
   return (
     <TronRoot crt>

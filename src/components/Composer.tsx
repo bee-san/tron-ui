@@ -14,7 +14,7 @@ export interface ComposerProps {
    * @default 65536 */
   limit?: number;
   placeholder?: string;
-  /** Names the action: "Identify".
+  /** Names the action: "Send".
    * @default "Run" */
   submitLabel?: string;
   /** What went wrong with the text or the file. */

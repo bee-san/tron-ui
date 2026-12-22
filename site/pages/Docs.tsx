@@ -259,7 +259,7 @@ export function Docs() {
               </li>
             </ul>
             <p>
-              The HTML tab of each <a href={`${BASE}components/`}>component</a> has its markup. The <a href={`${BASE}kit/`}>page without React</a> puts a whole tool together, with <a href={`${REPO}/blob/main/site/kit/kit.ts`}>its script</a>. For the step tree’s layout, take <a href={`${REPO}/blob/main/src/lib/tree.ts`}>lib/tree.ts</a>, which doesn’t need React either.
+              Each component on the <a href={`${BASE}components/`}>components page</a> has an HTML tab with its markup, ready to copy. For the step tree’s layout, take <a href={`${REPO}/blob/main/src/lib/tree.ts`}>lib/tree.ts</a>, which doesn’t need React either.
             </p>
           </Section>
 

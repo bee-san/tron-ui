@@ -2,7 +2,7 @@
 
 React components for alarms, telemetry and control rooms, in the look of *Tron: Legacy*. The look is all in one plain CSS file, so a site without React can use it too.
 
-**[See it running](https://bee-san.github.io/tron-ui/)** · [Components](https://bee-san.github.io/tron-ui/components/) · [Docs](https://bee-san.github.io/tron-ui/docs/) · [Without React](https://bee-san.github.io/tron-ui/kit/)
+**[See it running](https://bee-san.github.io/tron-ui/)** · [Components](https://bee-san.github.io/tron-ui/components/) · [Docs](https://bee-san.github.io/tron-ui/docs/)
 
 ![The Grid Control dashboard: a portal countdown, a light cycle match, riders' speeds, an identity disc, a map of recognizers and a beam's waveform, in cyan and orange on black](docs/grid-control.png)
 
@@ -62,7 +62,7 @@ Take `tron.css`, `fonts.css` and the `fonts` folder from the package's `dist`, o
 </html>
 ```
 
-Each component on the [components page](https://bee-san.github.io/tron-ui/components/) has an HTML tab with its markup. [`site/kit`](site/kit) is a whole tool made this way, for the [Ciphey](https://github.com/bee-san/Ciphey) site: text box, examples, result, step tree, history, matches, score and settings.
+Each component on the [components page](https://bee-san.github.io/tron-ui/components/) has an HTML tab with its markup.
 
 ## Components
 

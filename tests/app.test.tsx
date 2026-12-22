@@ -6,13 +6,13 @@ import { AppShell, Composer, ExampleGrid, HistoryList, layoutTree, MatchList, Re
 
 it("AppShell has its landmarks, and a way past the header", () => {
   render(
-    <AppShell brand="Ciphey" nav={[{ href: "/a", label: "Identify", current: true }]} actions={<button type="button">New</button>} footer="MIT">
+    <AppShell brand="Grid Control" nav={[{ href: "/a", label: "City", current: true }]} actions={<button type="button">New</button>} footer="MIT">
       Page
     </AppShell>,
   );
   expect(screen.getByRole("link", { name: "Skip to main content" })).toHaveAttribute("href", `#${screen.getByRole("main").id}`);
   expect(screen.getByRole("banner")).toContainElement(screen.getByRole("button", { name: "New" }));
-  expect(screen.getByRole("link", { name: "Identify" })).toHaveAttribute("aria-current", "page");
+  expect(screen.getByRole("link", { name: "City" })).toHaveAttribute("aria-current", "page");
   expect(screen.getByRole("contentinfo")).toHaveTextContent("MIT");
 });
 

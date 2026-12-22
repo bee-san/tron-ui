@@ -2,11 +2,11 @@
 
 export interface StepNode {
   id: string;
-  /** What was done: "Base64". */
+  /** What was done: "Check the feed". */
   name: string;
   /** What came out. */
   text: string;
-  /** A word at the right of the name: a key, or "✓ Identified". */
+  /** A word at the right of the name: a number, or "✓ Found". */
   tag?: string;
   /** On the way to the answer. */
   onPath?: boolean;

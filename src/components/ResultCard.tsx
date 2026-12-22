@@ -6,7 +6,7 @@ import { CopyButton } from "./CopyButton";
 import { Icon } from "./Icon";
 
 export interface ResultCardProps {
-  /** What it is: "Decoded: English words". */
+  /** What it is: "Found: a cracked lens". */
   title: ReactNode;
   /** The answer itself. It gets the Copy button. */
   value?: string;
