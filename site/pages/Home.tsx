@@ -1,7 +1,6 @@
 import { CopyButton, GridFloor } from "@bee-san/tron-ui";
 import { GROUPS, NAMES, slug, spaced } from "../gallery";
 import { GridControl } from "../grid/GridControl";
-import { CipheyKit } from "../kit/CipheyKit";
 import { BASE, Frame } from "../parts/Frame";
 import { Wordmark } from "../parts/Wordmark";
 import { INSTALL } from "../version";
@@ -53,14 +52,6 @@ export function Home() {
             </div>
           ))}
         </div>
-      </section>
-
-      <section className="page" id="ciphey-kit" aria-labelledby="kit-title">
-        <h2 id="kit-title">Ciphey kit</h2>
-        <p className="lede">
-          Every piece the <a href="https://bee-san.github.io/Ciphey/">Ciphey</a> site is made of: the text box, examples, result, step tree, history, matches, score and settings. That site has no React, so there’s a <a href={`${BASE}kit/`}>version of this without React</a> too.
-        </p>
-        <CipheyKit />
       </section>
     </Frame>
   );

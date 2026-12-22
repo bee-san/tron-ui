@@ -4,7 +4,7 @@ import { IconButton } from "./IconButton";
 export interface HistoryEntry {
   id: string;
   title: string;
-  /** How it went: "Base64 → Base64". */
+  /** How it went: "Cracked lens". */
   status: string;
   /** As it should read. */
   time: string;

@@ -14,7 +14,7 @@ code { font-size: 0.94em; }
 .page { max-width: 1240px; margin: 0 auto; padding: 72px 24px; }
 .wide { max-width: 1480px; margin: 0 auto; padding: 0 24px; }
 .lede { max-width: 68ch; margin: 12px 0 32px; color: var(--tr-muted); font-size: 1.0625rem; }
-.lede a, .lede code { color: var(--tr-ink); }
+.lede code { color: var(--tr-ink); }
 
 /* --- Hero --- */
 
@@ -119,15 +119,6 @@ code { font-size: 0.94em; }
 .index__groups a { display: inline-block; padding: 3px 0; color: var(--tr-muted); text-decoration: none; }
 .index__groups a:hover { color: var(--tr-ink); text-decoration: underline; }
 
-/* --- Ciphey kit --- */
-
-.kit { display: grid; gap: 1px; border: 1px solid var(--tr-hairline); background: var(--tr-hairline); }
-.kit > * { background: var(--tr-surface); padding: 20px; min-width: 0; }
-.kit__side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; }
-.kit__stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; min-width: 0; }
-.kit__text { overflow-wrap: anywhere; color: var(--tr-muted); }
-@media (min-width: 960px) { .kit { grid-template-columns: 280px minmax(0, 1fr); } }
-
 /* --- Pages with a list at the side --- */
 
 .page--side { display: grid; gap: 40px; padding-top: 40px; }
@@ -187,9 +178,3 @@ code { font-size: 0.94em; }
 .docs__swatch { display: inline-flex; align-items: center; gap: 8px; }
 .docs__swatch > span { width: 16px; height: 16px; border: 1px solid var(--tr-edge); }
 .docs__try { padding: 14px 18px; border: 1px solid var(--tr-hairline); background: var(--tr-surface); }
-
-/* --- The page without React --- */
-
-.kit-page { max-width: 980px; padding-top: 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
-.kit-page > h1 + .lede { margin: -40px 0 -16px; }
-.kit-page > section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }

@@ -29,7 +29,7 @@ export const GROUPS = [
   {
     id: "app",
     title: "Whole tools",
-    text: "Bigger pieces for a page that takes a text and answers. The Ciphey kit is made of them.",
+    text: "Bigger pieces for a page that takes a text and answers, from its header to its settings.",
     names: ["TronRoot", "AppShell", "ThemeSwitcher", "Composer", "ExampleGrid", "ResultCard", "StepTree", "StepList", "HistoryList", "MatchList", "Verdict", "WordLists", "Form"],
   },
 ] as const;

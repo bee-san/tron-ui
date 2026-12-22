@@ -3,10 +3,10 @@ import { HistoryList } from "@bee-san/tron-ui";
 
 const DAYS = [
   { label: "Today", entries: [
-    { id: "1", title: "Greetings, program", status: "Base64 → Base64", time: "14:58" },
-    { id: "2", title: "5f4dcc3b5aa765d61d8327deb882cf99", status: "MD5 hash", time: "14:31" },
+    { id: "1", title: "Beam 7 is dark", status: "Cracked lens", time: "14:58" },
+    { id: "2", title: "Arena 2 loses power twice a cycle", status: "Loose relay", time: "14:31" },
   ] },
-  { label: "Yesterday", entries: [{ id: "3", title: "End of line.", status: "Morse code", time: "22:06" }] },
+  { label: "Yesterday", entries: [{ id: "3", title: "The portal opens late", status: "Slow clock", time: "22:06" }] },
 ];
 
 export default function Demo() {

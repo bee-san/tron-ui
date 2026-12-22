@@ -26,7 +26,6 @@ await shoot("docs/home.png", {});
 await shoot("docs/grid-control.png", { at: ".board", height: 1240 });
 await shoot("docs/grid-control-clu.png", { at: ".board", height: 1240, theme: "clu", mode: "pursuit" });
 await shoot("docs/grid-control-encom.png", { at: ".board", height: 1240, theme: "encom" });
-await shoot("docs/ciphey-kit.png", { at: "#ciphey-kit", height: 1240 });
 await shoot("site/public/card.png", { width: 1200, height: 630, hide: ".tr-header, .hero__install, .hero .tr-actions, .hero__pitch" });
 
 await browser.close();

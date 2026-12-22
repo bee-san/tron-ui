@@ -16,7 +16,7 @@ export default defineConfig(({ isSsrBuild }) => ({
     outDir: path.resolve(here, isSsrBuild ? "dist-ssr" : "dist-site"),
     emptyOutDir: true,
     assetsInlineLimit: 0,
-    rollupOptions: isSsrBuild ? {} : { input: { home: page("."), components: page("components"), docs: page("docs"), kit: page("kit") } },
+    rollupOptions: isSsrBuild ? {} : { input: { home: page("."), components: page("components"), docs: page("docs") } },
   },
   test: {
     root: here,
