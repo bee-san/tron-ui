@@ -125,7 +125,7 @@ const text = $<HTMLTextAreaElement>("text");
 function count(): void {
   const n = [...text.value].length;
   $("count").textContent = `${n.toLocaleString("en")} / ${LIMIT.toLocaleString("en")}`;
-  $("count").toggleAttribute("data-over", n > LIMIT);
+  $("count").dataset.over = String(n > LIMIT);
   $<HTMLButtonElement>("run").disabled = !text.value.trim() || n > LIMIT;
 }
 text.addEventListener("input", count);
@@ -409,6 +409,17 @@ $("add-words").addEventListener("click", () => {
   box.value = "";
   drawLists();
   toast(added.length === 1 ? "1 word added." : `${added.length} words added.`);
+});
+$("open-list").addEventListener("click", () => $("list-file").click());
+$<HTMLInputElement>("list-file").addEventListener("change", async (e) => {
+  const input = e.currentTarget as HTMLInputElement;
+  const file = input.files?.[0];
+  if (!file) return;
+  const words = new Set((await file.text()).split("\n").map((w) => w.trim()).filter(Boolean));
+  // So the same file can be opened again
+  input.value = "";
+  lists = [...lists, { name: file.name, words: words.size, on: true }];
+  drawLists();
 });
 $("restore").addEventListener("click", () => {
   lists = [...DEFAULTS];

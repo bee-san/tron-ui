@@ -25,7 +25,28 @@ class Observer {
   disconnect() {}
 }
 vi.stubGlobal("ResizeObserver", Observer);
-vi.stubGlobal("IntersectionObserver", Observer);
+
+/** Everything is on screen until a test says otherwise: `scrollAway()`, `scrollBack()`. */
+type Tell = (entries: { isIntersecting: boolean }[]) => void;
+const watching = new Set<Tell>();
+const screenIs = (isIntersecting: boolean) => {
+  for (const tell of watching) tell([{ isIntersecting }]);
+};
+export const scrollAway = (): void => screenIs(false);
+export const scrollBack = (): void => screenIs(true);
+vi.stubGlobal(
+  "IntersectionObserver",
+  class {
+    constructor(private readonly tell: Tell) {}
+    observe() {
+      watching.add(this.tell);
+      this.tell([{ isIntersecting: true }]);
+    }
+    disconnect() {
+      watching.delete(this.tell);
+    }
+  },
+);
 HTMLCanvasElement.prototype.getContext = () => null;
 Element.prototype.scrollTo = () => {};
 

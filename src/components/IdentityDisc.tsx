@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { clamp, type Tone, type Vars } from "../lib/cx";
+import { useOnScreen } from "../lib/motion";
 
 export interface DiscRing {
   label: string;
@@ -26,8 +27,10 @@ export interface IdentityDiscProps {
 
 /** Everything a program is, on one disc: a ring for each reading. */
 export function IdentityDisc({ label, rings, children, spin = true, size, tone }: IdentityDiscProps) {
+  const root = useRef<HTMLDivElement>(null);
+  const seen = useOnScreen(root);
   return (
-    <div className="tr-disc" data-spin={spin} data-tone={tone} style={{ "--tr-size": size && `${size}px` } as Vars} role="img" aria-label={`${label}. ${rings.map((r) => `${r.label} ${Math.round(r.value)}%`).join(", ")}`}>
+    <div className="tr-disc" ref={root} data-spin={spin && seen} data-tone={tone} style={{ "--tr-size": size && `${size}px` } as Vars} role="img" aria-label={`${label}. ${rings.map((r) => `${r.label} ${Math.round(r.value)}%`).join(", ")}`}>
       <svg viewBox="0 0 200 200" aria-hidden="true">
         <g className="tr-disc__spin">
           <circle className="tr-disc__rim" cx="100" cy="100" r="96" pathLength="100" strokeDasharray="22 3 40 3 9 3 17 3" />

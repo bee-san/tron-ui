@@ -1,10 +1,11 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { BarChart, Connectors, Gauge, HexField, IdentityDisc, LightGrid, LineChart, SectorMap, Sparkline, Waveform } from "../src";
 import { Arena, corners } from "../src/lib/arena";
 import { compact, niceTicks } from "../src/lib/chart";
 import { wavePath } from "../src/components/Waveform";
+import { scrollAway, scrollBack } from "./setup";
 
 describe("charts", () => {
   const chart = {
@@ -54,6 +55,36 @@ it("pictures say what they show", () => {
     </>,
   );
   expect(screen.getAllByRole("img").map((i) => i.getAttribute("aria-label"))).toEqual(["Charge: now 60, from 20 to 84", "Quorra. Sync 82%", "Shield whole", "Beam", "City. RCG-01", "A match"]);
+});
+
+it("instruments rest while they're off screen", () => {
+  const { container } = render(
+    <>
+      <HexField label="Shield whole" columns={3} rows={2} cells={[]} ripple={[1, 1]} />
+      <IdentityDisc label="Quorra" rings={[]} />
+      <Connectors label="Couplings" links={[{ id: "a", from: "CORE A", to: "ARENA", state: "live" }]} />
+    </>,
+  );
+  const moving = () => [container.querySelector('.tr-hex[data-ripple="true"]'), container.querySelector('.tr-disc[data-spin="true"]'), container.querySelector(".tr-links__pulse")].map(Boolean);
+  expect(moving()).toEqual([true, true, true]);
+  act(scrollAway);
+  expect(moving()).toEqual([false, false, false]);
+  act(scrollBack);
+  expect(moving()).toEqual([true, true, true]);
+});
+
+it("SectorMap tells hostile units from the others by shape", () => {
+  const { container } = render(
+    <SectorMap
+      label="City"
+      units={[
+        { id: "q", label: "Quorra", x: 0.2, y: 0.5 },
+        { id: "r", label: "RCG-01", x: 0.5, y: 0.5, tone: "danger" },
+      ]}
+    />,
+  );
+  const [friend, hostile] = [...container.querySelectorAll(".tr-map__unit > path")].map((p) => p.getAttribute("d"));
+  expect(friend).not.toBe(hostile);
 });
 
 it("Gauge is a meter", () => {

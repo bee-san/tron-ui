@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Tone, Vars } from "../lib/cx";
-import { useReducedMotion } from "../lib/motion";
+import { useOnScreen, useReducedMotion } from "../lib/motion";
 
 export interface CountdownProps {
   /** What it counts down to. */
@@ -42,6 +42,9 @@ export function Countdown({ label, seconds, running = true, rate = 1, stages, wa
     setLeft(seconds);
   }
   const calm = useReducedMotion();
+  const root = useRef<HTMLDivElement>(null);
+  const seen = useOnScreen(root);
+  const slow = calm || !seen;
   const ended = useRef(onEnd);
   useEffect(() => {
     ended.current = onEnd;
@@ -57,10 +60,10 @@ export function Countdown({ label, seconds, running = true, rate = 1, stages, wa
         last = now;
         setLeft((l) => Math.max(0, l - passed));
       },
-      calm ? 1000 : 100,
+      slow ? 1000 : 100,
     );
     return () => window.clearInterval(timer);
-  }, [running, rate, calm, over]);
+  }, [running, rate, slow, over]);
   useEffect(() => {
     if (over) ended.current?.();
   }, [over]);
@@ -70,7 +73,7 @@ export function Countdown({ label, seconds, running = true, rate = 1, stages, wa
   const digits = `${two(Math.floor(whole / 3600))}:${two(Math.floor((whole % 3600) / 60))}:${two(whole % 60)}`;
   const stage = stages ? Math.min(stages.length - 1, Math.floor((1 - left / (seconds || 1)) * stages.length)) : -1;
   return (
-    <div className="tr-count" data-tone={tone} style={{ "--tr-count-size": size } as Vars}>
+    <div className="tr-count" ref={root} data-tone={tone} style={{ "--tr-count-size": size } as Vars}>
       <span className="tr-count__label">{label}</span>
       <div role="timer" aria-label={`${timeInWords(left)} left`}>
         <div className="tr-count__digits" aria-hidden="true">

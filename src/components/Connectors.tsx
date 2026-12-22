@@ -1,4 +1,6 @@
+import { useRef } from "react";
 import type { Vars } from "../lib/cx";
+import { useOnScreen } from "../lib/motion";
 
 export type LinkState = "live" | "open" | "fault";
 
@@ -28,8 +30,10 @@ const WORDS = { live: "connected", open: "open", fault: "fault" };
 /** Two rows of ports with a trace from each to its partner. The turns are square, as on the Grid. */
 export function Connectors({ label, links, outputs = links.map((l) => l.to), onToggle }: ConnectorsProps) {
   const height = Math.max(links.length, outputs.length) * ROW;
+  const root = useRef<HTMLDivElement>(null);
+  const seen = useOnScreen(root);
   return (
-    <div className="tr-links" role="group" aria-label={label}>
+    <div className="tr-links" ref={root} role="group" aria-label={label}>
       <ul className="tr-links__ports">
         {links.map((l) => (
           <li key={l.id}>
@@ -58,7 +62,7 @@ export function Connectors({ label, links, outputs = links.map((l) => l.to), onT
           return (
             <g key={l.id}>
               <path className="tr-links__trace" data-state={l.state} d={d} />
-              {l.state === "live" && <path className="tr-links__pulse" d={d} />}
+              {seen && l.state === "live" && <path className="tr-links__pulse" d={d} />}
             </g>
           );
         })}

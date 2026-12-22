@@ -131,8 +131,8 @@ await check("the theme switch changes the page, and the next page too", async (p
   const cyan = await colour();
   await page.click(".tr-header input[value=clu]");
   await page.waitForFunction(() => document.documentElement.dataset.theme === "clu");
-  await wait(400);
-  assert((await colour()) !== cyan, "the buttons didn't change");
+  // Fades over, so on a slow machine it can take a few frames
+  await page.waitForFunction((was) => getComputedStyle(document.querySelector(".tr-btn--primary")).backgroundColor !== was, { timeout: 10_000 }, cyan);
   for (const path of ["docs/", "kit/"]) {
     await open(page, path);
     assert((await page.evaluate(() => document.documentElement.dataset.theme)) === "clu", `/${path} forgot`);

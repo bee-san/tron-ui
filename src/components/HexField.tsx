@@ -1,4 +1,6 @@
+import { useRef } from "react";
 import type { Tone, Vars } from "../lib/cx";
+import { useOnScreen } from "../lib/motion";
 
 export interface HexCell {
   /** How lit it is, from 0 to 1. */
@@ -25,8 +27,10 @@ const HEX = Array.from({ length: 6 }, (_, i) => `${(SIZE * 0.94 * Math.cos((i * 
 export function HexField({ label, columns, rows, cells, ripple }: HexFieldProps) {
   const at = (column: number, row: number) => [SIZE * (1 + column * 1.5), HIGH * (0.5 + row + (column % 2) / 2)] as const;
   const from = ripple && at(...ripple);
+  const root = useRef<HTMLDivElement>(null);
+  const seen = useOnScreen(root);
   return (
-    <div className="tr-hex" data-ripple={ripple ? true : undefined} role="img" aria-label={label}>
+    <div className="tr-hex" ref={root} data-ripple={(ripple && seen) || undefined} role="img" aria-label={label}>
       <svg viewBox={`-1 -1 ${SIZE * (columns * 1.5 + 0.5) + 2} ${(HIGH * (rows + 0.5) + 2).toFixed(1)}`} aria-hidden="true">
         {Array.from({ length: columns * rows }, (_, i) => {
           const [x, y] = at(i % columns, Math.floor(i / columns));

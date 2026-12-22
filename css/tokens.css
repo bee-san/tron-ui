@@ -1,6 +1,6 @@
 /* tron-ui tokens. A theme is data-theme="legacy | clu | encom" on <html> or on any element;
    without one, the page is legacy. Every colour a component draws comes from here.
-   tests/contrast.test.ts holds the text pairs to 4.5:1 and the control edges to 3:1. */
+   tests/css.test.ts holds the text pairs to 4.5:1 and the control edges to 3:1. */
 
 :root,
 [data-theme="legacy"] {
