@@ -1,0 +1,137 @@
+/* Charts and instruments. The SVG and canvas parts take their colours from the same tokens. */
+
+.tr-series { --tr-s: var(--tr-series-1); }
+.tr-series[data-series="2"] { --tr-s: var(--tr-series-2); }
+.tr-series[data-series="3"] { --tr-s: var(--tr-series-3); }
+.tr-series[data-series="4"] { --tr-s: var(--tr-series-4); }
+
+/* --- Line, area and bar charts --- */
+
+.tr-chart { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
+.tr-chart__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 0.875rem; }
+.tr-chart__legend { display: flex; flex-wrap: wrap; gap: 4px 16px; list-style: none; padding: 0; color: var(--tr-muted); }
+.tr-chart__legend li { display: flex; align-items: center; gap: 7px; }
+.tr-chart__legend li::before { content: ""; width: 14px; height: 0; border-top: 2px solid var(--tr-s); }
+.tr-chart__legend li[data-series="2"]::before { border-top-style: dashed; }
+.tr-chart__legend li[data-series="3"]::before { border-top-style: dotted; }
+.tr-chart__legend b { font: 400 0.875rem/1.4 var(--tr-font-mono); color: var(--tr-ink); }
+.tr-chart__plot { position: relative; }
+.tr-chart__plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.tr-chart__plot text { font: 11px var(--tr-font-mono); fill: var(--tr-muted); }
+.tr-chart__rule { stroke: var(--tr-hairline); stroke-width: 1; }
+.tr-chart__line { fill: none; stroke: var(--tr-s); stroke-width: 1.75; stroke-linejoin: round; filter: drop-shadow(0 0 calc(var(--tr-glow) * 4px) var(--tr-s)); }
+.tr-chart__line[data-series="2"] { stroke-dasharray: 6 4; }
+.tr-chart__line[data-series="3"] { stroke-dasharray: 2 3; }
+.tr-chart__area { fill: var(--tr-s); opacity: 0.16; }
+.tr-chart__bar { fill: color-mix(in srgb, var(--tr-s) 78%, var(--tr-bg)); }
+.tr-chart__bar[data-active="true"] { fill: var(--tr-s); }
+.tr-chart__cursor { stroke: var(--tr-ink); stroke-width: 1; stroke-dasharray: 2 3; }
+.tr-chart__point { fill: var(--tr-bg); stroke: var(--tr-s); stroke-width: 2; }
+.tr-chart__limit { stroke: var(--tr-danger); stroke-width: 1; stroke-dasharray: 8 4; }
+.tr-chart__plot .tr-chart__limit-text { fill: var(--tr-danger); }
+/* An invisible range input lies over the plot: arrow keys, touch and screen readers get the
+   points from it */
+.tr-chart__scrub { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: crosshair; touch-action: pan-y; }
+.tr-chart__plot:has(.tr-chart__scrub:focus-visible) { outline: 2px solid var(--tr-ink); outline-offset: 4px; }
+
+.tr-spark { display: block; width: 100%; height: var(--tr-height, 32px); overflow: visible; }
+.tr-spark path { fill: none; stroke: var(--tr-tone, var(--tr-accent)); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.tr-spark .tr-spark__area { fill: var(--tr-tone, var(--tr-accent)); stroke: none; opacity: 0.14; }
+
+/* --- Waveform --- */
+
+.tr-wave { position: relative; display: block; width: 100%; height: var(--tr-height, 120px); background: repeating-linear-gradient(90deg, var(--tr-hairline) 0 1px, transparent 1px 10%) 0 0 / 100% 100%, linear-gradient(var(--tr-hairline), var(--tr-hairline)) center / 100% 1px no-repeat; }
+.tr-wave svg { display: block; width: 100%; height: 100%; }
+.tr-wave path { fill: none; stroke: var(--tr-s); stroke-width: 1.75; vector-effect: non-scaling-stroke; }
+
+/* --- Gauge --- */
+
+.tr-gauge { --tr-t: var(--tr-tone, var(--tr-accent)); position: relative; display: inline-grid; justify-items: center; width: var(--tr-size, 160px); }
+.tr-gauge svg { width: 100%; display: block; overflow: visible; }
+.tr-gauge__track { fill: none; stroke: var(--tr-hairline); stroke-width: 6; }
+.tr-gauge__arc { fill: none; stroke: var(--tr-t); stroke-width: 6; filter: drop-shadow(0 0 calc(var(--tr-glow) * 5px) var(--tr-t)); transition: stroke-dashoffset var(--tr-slow) var(--tr-ease); }
+.tr-gauge__tick { stroke: var(--tr-edge); stroke-width: 1; }
+.tr-gauge__value { position: absolute; top: 34%; font: 600 calc(var(--tr-size, 160px) * 0.2)/1 var(--tr-font-display); font-variant-numeric: tabular-nums; }
+.tr-gauge__unit { font: 400 0.5em/1 var(--tr-font-mono); color: var(--tr-muted); }
+.tr-gauge__label { margin-top: -14%; font-size: 0.875rem; color: var(--tr-muted); text-align: center; }
+
+/* --- Identity disc --- */
+
+.tr-disc { --tr-t: var(--tr-tone, var(--tr-accent)); position: relative; display: inline-grid; place-items: center; width: var(--tr-size, 200px); aspect-ratio: 1; max-width: 100%; }
+.tr-disc svg { grid-area: 1 / 1; width: 100%; height: 100%; overflow: visible; }
+.tr-disc__rim { fill: none; stroke: var(--tr-t); stroke-width: 1.5; filter: drop-shadow(0 0 calc(var(--tr-glow) * 4px) var(--tr-t)); }
+.tr-disc__track { fill: none; stroke: var(--tr-hairline); }
+.tr-disc__ring { fill: none; stroke: var(--tr-tone, var(--tr-accent)); filter: drop-shadow(0 0 calc(var(--tr-glow) * 4px) var(--tr-tone, var(--tr-accent))); transition: stroke-dashoffset var(--tr-slow) var(--tr-ease); }
+.tr-disc__spin { transform-origin: 100px 100px; animation: tr-spin 9s linear infinite; }
+.tr-disc__spin--back { animation-duration: 14s; animation-direction: reverse; }
+.tr-disc[data-spin="false"] .tr-disc__spin { animation-play-state: paused; }
+.tr-disc__core { grid-area: 1 / 1; display: grid; justify-items: center; text-align: center; font: 600 calc(var(--tr-size, 200px) * 0.15)/1.1 var(--tr-font-display); }
+.tr-disc__core small { font: 400 0.8125rem/1.3 var(--tr-font-ui); color: var(--tr-muted); }
+
+/* --- Hex field --- */
+
+.tr-hex { display: block; width: 100%; }
+.tr-hex svg { display: block; width: 100%; height: auto; }
+.tr-hex__cell { --tr-t: var(--tr-tone, var(--tr-accent)); fill: var(--tr-t); fill-opacity: calc(var(--tr-level, 0) * 0.62); stroke: var(--tr-t); stroke-opacity: calc(0.16 + var(--tr-level, 0) * 0.84); stroke-width: 1; transition: fill-opacity var(--tr-slow), stroke-opacity var(--tr-slow); }
+.tr-hex[data-ripple="true"] .tr-hex__cell { animation: tr-hex calc(var(--tr-beat) * 5) ease-out calc(var(--tr-away, 0) * 110ms) infinite; }
+@keyframes tr-hex { 0%, 100% { stroke-opacity: calc(0.16 + var(--tr-level, 0) * 0.84); } 12% { stroke-opacity: 1; } 45% { stroke-opacity: calc(0.16 + var(--tr-level, 0) * 0.84); } }
+
+/* --- Connectors --- */
+
+.tr-links { display: grid; grid-template-columns: auto minmax(60px, 1fr) auto; font: 0.8125rem/1 var(--tr-font-mono); }
+.tr-links__ports { list-style: none; padding: 0; display: grid; grid-auto-rows: 32px; align-items: center; }
+.tr-links__port { --tr-t: var(--tr-tone, var(--tr-accent)); display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 10px; border: 1px solid var(--tr-edge); background: var(--tr-surface); color: var(--tr-ink); font: inherit; white-space: nowrap; }
+.tr-links__ports--out { justify-items: stretch; }
+button.tr-links__port { width: 100%; cursor: pointer; }
+button.tr-links__port:hover { border-color: var(--tr-t); }
+.tr-links__port::after { content: ""; width: 6px; height: 12px; margin-left: auto; background: var(--tr-t); box-shadow: 0 0 calc(var(--tr-glow) * 8px) var(--tr-t); }
+.tr-links__ports--out .tr-links__port::after { order: -1; margin: 0; }
+.tr-links__port[data-state="open"]::after { background: transparent; box-shadow: inset 0 0 0 1px var(--tr-edge); }
+.tr-links svg { width: 100%; height: 100%; display: block; }
+.tr-links__trace { fill: none; stroke: var(--tr-t, var(--tr-accent)); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.tr-links__trace[data-state="live"] { --tr-t: var(--tr-accent); }
+.tr-links__trace[data-state="fault"] { --tr-t: var(--tr-danger); stroke-dasharray: 3 5; }
+.tr-links__trace[data-state="open"] { --tr-t: var(--tr-hairline); }
+.tr-links__pulse { fill: none; stroke: var(--tr-ink); stroke-width: 2; stroke-dasharray: 4 20; vector-effect: non-scaling-stroke; animation: tr-flow 1s linear infinite; }
+[data-motion="off"] .tr-links__pulse { display: none; }
+@media (prefers-reduced-motion: reduce) { .tr-links__pulse { display: none; } }
+
+/* --- Light grid: the arena's canvas --- */
+
+.tr-arena { position: relative; display: block; width: 100%; aspect-ratio: var(--tr-ratio, 16 / 9); background: var(--tr-sunken); overflow: hidden; }
+.tr-arena canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* --- Sector map --- */
+
+.tr-map { position: relative; container-type: inline-size; }
+.tr-map svg { display: block; width: 100%; height: auto; background: var(--tr-sunken); }
+.tr-map__street { stroke: var(--tr-hairline); stroke-width: 1; fill: none; }
+.tr-map__block { fill: color-mix(in srgb, var(--tr-accent) 5%, var(--tr-sunken)); stroke: var(--tr-hairline); }
+.tr-map__path { --tr-t: var(--tr-tone, var(--tr-accent)); fill: none; stroke: var(--tr-t); stroke-width: 1.5; opacity: 0.55; }
+.tr-map__unit { --tr-t: var(--tr-tone, var(--tr-accent)); transition: transform 500ms linear; }
+.tr-map__unit path { fill: var(--tr-bg); stroke: var(--tr-t); stroke-width: 2; filter: drop-shadow(0 0 calc(var(--tr-glow) * 4px) var(--tr-t)); }
+.tr-map__unit text { font: 12px var(--tr-font-mono); fill: var(--tr-ink); paint-order: stroke; stroke: var(--tr-sunken); stroke-width: 4px; }
+/* The drawing shrinks with its panel; its words shouldn't */
+@container (max-width: 460px) { .tr-map__unit text { font-size: 19px; } }
+
+/* --- Grid floor: a background. Give its parent position: relative. --- */
+
+.tr-floor { position: absolute; inset: 0; overflow: hidden; pointer-events: none; perspective: 340px; perspective-origin: 50% 0; mask: linear-gradient(to bottom, transparent, #000 34%, #000 78%, transparent); }
+.tr-floor::before {
+  content: "";
+  position: absolute;
+  left: -60%;
+  right: -60%;
+  top: 0;
+  height: 240%;
+  transform-origin: 50% 0;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--tr-accent) 46%, transparent) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--tr-accent) 46%, transparent) 1.5px, transparent 1.5px);
+  background-size: 72px 72px;
+  background-position: 50% 0;
+  transform: rotateX(68deg);
+  animation: tr-ride 3.2s linear infinite;
+}
+.tr-floor[data-still="true"]::before { animation: none; }
+@keyframes tr-ride { from { transform: rotateX(68deg) translateY(-72px); } to { transform: rotateX(68deg) translateY(0); } }

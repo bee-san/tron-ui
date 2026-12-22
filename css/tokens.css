@@ -1,0 +1,171 @@
+/* tron-ui tokens. A theme is data-theme="legacy | clu | encom" on <html> or on any element;
+   without one, the page is legacy. Every colour a component draws comes from here.
+   tests/contrast.test.ts holds the text pairs to 4.5:1 and the control edges to 3:1. */
+
+:root,
+[data-theme="legacy"] {
+  color-scheme: dark;
+
+  /* Surfaces, from the void up */
+  --tr-sunken: #030506;
+  --tr-bg: #05080a;
+  --tr-surface: #0a0f12;
+  --tr-raised: #101a1f;
+
+  /* Text */
+  --tr-ink: #ecfcff;
+  --tr-muted: #85b0b8;
+
+  /* Lines: hairline separates, edge marks something you can press */
+  --tr-hairline: #17363d;
+  --tr-edge: #37818d;
+
+  /* Light */
+  --tr-accent: #6ff7ff;
+  --tr-accent-deep: #00e5ff;
+  --tr-on-accent: #021114;
+
+  /* States. Hostile programs run orange. */
+  --tr-ok: #9dffd6;
+  --tr-on-ok: #02140d;
+  --tr-warn: #ffd873;
+  --tr-on-warn: #171000;
+  --tr-danger: #ff8a1f;
+  --tr-danger-deep: #ff6a00;
+  --tr-on-danger: #170900;
+
+  /* Chart series */
+  --tr-series-1: var(--tr-accent);
+  --tr-series-2: #ff8a1f;
+  --tr-series-3: #ecfcff;
+  --tr-series-4: #4aa3b5;
+
+  /* Highlights behind matched text */
+  --tr-hl-1: #0c4a55;
+  --tr-hl-2: #5a2f08;
+  --tr-hl-3: #1d3f6b;
+  --tr-hl-4: #14503a;
+  --tr-hl-5: #54451a;
+  --tr-hl-6: #47306b;
+
+  /* How much everything glows: 0 is none, 1 is the film */
+  --tr-glow: 1;
+  /* How dark the scanlines are, 0 to 1 */
+  --tr-scan: 0.16;
+  /* The cut corners' size */
+  --tr-cut: 10px;
+
+  --tr-font-ui: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --tr-font-mono: "Share Tech Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --tr-font-display: var(--tr-font-ui);
+  --tr-tracking: 0.08em;
+}
+
+[data-theme="clu"] {
+  color-scheme: dark;
+  --tr-sunken: #050302;
+  --tr-bg: #0a0604;
+  --tr-surface: #120b07;
+  --tr-raised: #1e120a;
+  --tr-ink: #fff4e8;
+  --tr-muted: #c79b78;
+  --tr-hairline: #42240f;
+  --tr-edge: #a35a20;
+  --tr-accent: #ff9a3d;
+  --tr-accent-deep: #ff6a00;
+  --tr-on-accent: #170900;
+  --tr-ok: #ffe3a8;
+  --tr-on-ok: #171000;
+  --tr-warn: #ffd23f;
+  --tr-on-warn: #171000;
+  /* In CLU's city orange is normal, so an alarm is red */
+  --tr-danger: #ff6b5e;
+  --tr-danger-deep: #ff2f1f;
+  --tr-on-danger: #1c0200;
+  --tr-series-1: var(--tr-accent);
+  --tr-series-2: #7deaf2;
+  --tr-series-3: #fff4e8;
+  --tr-series-4: #b8693a;
+  --tr-hl-1: #633305;
+  --tr-hl-2: #0c4a55;
+  --tr-hl-3: #6b1f18;
+  --tr-hl-4: #54451a;
+  --tr-hl-5: #4b2a4f;
+  --tr-hl-6: #2f4a24;
+  --tr-glow: 1;
+  --tr-scan: 0.2;
+  --tr-cut: 14px;
+  --tr-font-ui: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --tr-font-mono: "Share Tech Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --tr-font-display: var(--tr-font-ui);
+  --tr-tracking: 0.1em;
+}
+
+/* The terminal in the arcade's basement: one typeface, square corners, no glow. Nothing here
+   has a hue, so a state must also be told by its icon, its shape or its words. */
+[data-theme="encom"] {
+  color-scheme: dark;
+  --tr-sunken: #000000;
+  --tr-bg: #080808;
+  --tr-surface: #0f0f0f;
+  --tr-raised: #1c1c1c;
+  --tr-ink: #f2f2f2;
+  --tr-muted: #a3a3a3;
+  --tr-hairline: #303030;
+  --tr-edge: #7a7a7a;
+  --tr-accent: #dedede;
+  --tr-accent-deep: #b8b8b8;
+  --tr-on-accent: #0a0a0a;
+  --tr-ok: #dedede;
+  --tr-on-ok: #0a0a0a;
+  --tr-warn: #ffffff;
+  --tr-on-warn: #0a0a0a;
+  --tr-danger: #ffffff;
+  --tr-danger-deep: #ffffff;
+  --tr-on-danger: #0a0a0a;
+  --tr-series-1: #ffffff;
+  --tr-series-2: #8f8f8f;
+  --tr-series-3: #c9c9c9;
+  --tr-series-4: #6b6b6b;
+  --tr-hl-1: #3d3d3d;
+  --tr-hl-2: #565656;
+  --tr-hl-3: #2b2b2b;
+  --tr-hl-4: #4a4a4a;
+  --tr-hl-5: #333333;
+  --tr-hl-6: #5e5e5e;
+  --tr-glow: 0;
+  --tr-scan: 0.28;
+  --tr-cut: 0px;
+  --tr-font-ui: "Share Tech Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --tr-font-mono: "Share Tech Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --tr-font-display: var(--tr-font-ui);
+  --tr-tracking: 0.04em;
+}
+
+/* Sizes and timing, the same in every theme */
+:root {
+  --tr-1: 4px;
+  --tr-2: 8px;
+  --tr-3: 12px;
+  --tr-4: 16px;
+  --tr-5: 24px;
+  --tr-6: 40px;
+  --tr-7: 64px;
+  --tr-control: 40px;
+  --tr-fast: 120ms;
+  --tr-slow: 260ms;
+  --tr-ease: cubic-bezier(0.2, 0.9, 0.25, 1);
+  /* Every blink runs on this clock or a multiple of it, so alarms stay in step and under
+     three flashes a second */
+  --tr-beat: 600ms;
+}
+@media (pointer: coarse) {
+  :root { --tr-control: 44px; }
+}
+
+/* A tone colours whatever is inside it. Put data-tone on a component, or around several. */
+[data-tone="accent"] { --tr-tone: var(--tr-accent); --tr-on-tone: var(--tr-on-accent); }
+[data-tone="ok"] { --tr-tone: var(--tr-ok); --tr-on-tone: var(--tr-on-ok); }
+[data-tone="warn"] { --tr-tone: var(--tr-warn); --tr-on-tone: var(--tr-on-warn); }
+[data-tone="danger"] { --tr-tone: var(--tr-danger); --tr-on-tone: var(--tr-on-danger); }
+[data-tone="neutral"] { --tr-tone: var(--tr-muted); --tr-on-tone: var(--tr-bg); }

@@ -1,0 +1,154 @@
+/* What the system says back: alarms, dialogs, progress, notices. */
+
+/* --- Alert --- */
+
+.tr-alert {
+  --tr-t: var(--tr-tone, var(--tr-accent));
+  --tr-line: color-mix(in srgb, var(--tr-t) 55%, var(--tr-bg));
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 16px;
+  border: 1px solid var(--tr-line);
+  background-color: color-mix(in srgb, var(--tr-t) 9%, var(--tr-bg));
+}
+.tr-alert > .tr-icon { width: 20px; height: 20px; margin-top: 2px; color: var(--tr-t); }
+.tr-alert__main { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.tr-alert__title { font-weight: 600; color: var(--tr-t); }
+.tr-alert--solid { --tr-line: var(--tr-t); background-color: var(--tr-t); color: var(--tr-on-tone, var(--tr-on-accent)); }
+.tr-alert--solid :is(.tr-alert__title, .tr-icon) { color: inherit; }
+
+/* --- Alert flash: the edges strobe, the middle stays still and readable --- */
+
+.tr-flash { --tr-line: var(--tr-hairline); position: relative; border: 1px solid var(--tr-line); }
+.tr-flash__edge, .tr-flash__band { --tr-t: var(--tr-tone, var(--tr-danger)); }
+.tr-flash__edge { position: absolute; inset: 0; pointer-events: none; opacity: 0; border-radius: inherit; }
+.tr-flash[data-active="true"] > .tr-flash__edge {
+  opacity: 1;
+  box-shadow: inset 0 0 0 2px var(--tr-t), inset 0 0 calc(var(--tr-glow) * 44px) color-mix(in srgb, var(--tr-t) 55%, transparent);
+  animation: tr-blink var(--tr-flash, 1000ms) steps(1, end) infinite;
+}
+.tr-flash__band {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 8px 16px;
+  background: var(--tr-t);
+  color: var(--tr-on-tone, var(--tr-on-danger));
+  font-weight: 600;
+  letter-spacing: var(--tr-tracking);
+}
+.tr-flash__band::before, .tr-flash__band::after { content: ""; flex: 1; height: 12px; background: repeating-linear-gradient(115deg, currentColor 0 8px, transparent 8px 16px); opacity: 0.55; }
+
+/* --- Dialog: a native <dialog class="tr-dialog"> opened with showModal() --- */
+
+.tr-dialog {
+  --tr-t: var(--tr-tone, var(--tr-accent));
+  --tr-line: var(--tr-t);
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 24px;
+  overflow: auto;
+  border: 1px solid var(--tr-line);
+  background-color: var(--tr-surface);
+  color: var(--tr-ink);
+  font: 400 1rem/1.55 var(--tr-font-ui);
+  box-shadow: 0 0 calc(var(--tr-glow) * 60px) color-mix(in srgb, var(--tr-t) 26%, transparent);
+}
+.tr-dialog[open] { animation: tr-rez var(--tr-slow) var(--tr-ease); }
+.tr-dialog::backdrop { background: rgb(0 0 0 / 0.74); }
+.tr-dialog[open]::backdrop { animation: tr-fade var(--tr-slow); }
+.tr-dialog__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.tr-dialog__title { font-size: 1.375rem; line-height: 1.25; font-weight: 600; margin: 0; }
+.tr-dialog__text { color: var(--tr-muted); margin: 8px 0 0; }
+.tr-dialog__body { margin-top: 16px; }
+.tr-dialog__foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+
+/* --- Toast --- */
+
+.tr-toasts { position: fixed; right: 16px; bottom: 16px; z-index: 80; display: grid; gap: 10px; justify-items: end; width: min(400px, calc(100vw - 32px)); pointer-events: none; }
+.tr-toast {
+  --tr-t: var(--tr-tone, var(--tr-accent));
+  --tr-line: color-mix(in srgb, var(--tr-t) 70%, var(--tr-bg));
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 10px 10px 10px 16px;
+  border: 1px solid var(--tr-line);
+  background-color: var(--tr-raised);
+  box-shadow: 0 0 calc(var(--tr-glow) * 24px) color-mix(in srgb, var(--tr-t) 20%, transparent), 0 10px 30px rgb(0 0 0 / 0.5);
+  animation: tr-rez var(--tr-slow) var(--tr-ease);
+}
+.tr-toast__text { flex: 1; min-width: 0; overflow-wrap: anywhere; margin: 0; }
+.tr-toast__text > .tr-icon { color: var(--tr-t); margin-right: 8px; vertical-align: -2px; }
+
+/* --- Tooltip: in the top layer where the browser has popovers --- */
+
+.tr-tooltip {
+  position: fixed;
+  inset: auto;
+  z-index: 95;
+  margin: 0;
+  max-width: 280px;
+  padding: 6px 10px;
+  border: 1px solid var(--tr-accent);
+  background: var(--tr-raised);
+  color: var(--tr-ink);
+  font: 400 0.875rem/1.4 var(--tr-font-ui);
+  pointer-events: none;
+}
+.tr-tooltip[hidden] { display: none; }
+.tr-tooltip-anchor { display: inline-flex; }
+
+/* --- Progress: a light ribbon, with the cycle at its head --- */
+
+.tr-progress { --tr-t: var(--tr-tone, var(--tr-accent)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.tr-progress__row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.tr-progress__value { font: 0.9375rem/1.3 var(--tr-font-mono); }
+.tr-progress__track { position: relative; height: 14px; overflow: hidden; background: linear-gradient(var(--tr-hairline), var(--tr-hairline)) center / 100% 1px no-repeat, repeating-linear-gradient(90deg, var(--tr-hairline) 0 1px, transparent 1px 10%); }
+.tr-progress__fill { position: absolute; left: 0; top: 50%; height: 4px; width: calc(var(--tr-value, 0) * 100%); translate: 0 -50%; background: linear-gradient(90deg, color-mix(in srgb, var(--tr-t) 35%, transparent), var(--tr-t)); box-shadow: 0 0 calc(var(--tr-glow) * 10px) var(--tr-t); transition: width var(--tr-slow) var(--tr-ease); }
+.tr-progress__fill::after { content: ""; position: absolute; right: 0; top: 50%; width: 10px; height: 10px; translate: 0 -50%; background: var(--tr-ink); clip-path: polygon(0 0, 60% 0, 100% 50%, 60% 100%, 0 100%); }
+.tr-progress[data-indeterminate="true"] .tr-progress__fill { width: 25%; animation: tr-sweep calc(var(--tr-beat) * 3) linear infinite; }
+
+/* The same look for a native <progress class="tr-progress-native"> */
+.tr-progress-native { appearance: none; width: 100%; height: 6px; border: 0; background: var(--tr-hairline); color: var(--tr-accent); }
+.tr-progress-native::-webkit-progress-bar { background: var(--tr-hairline); }
+.tr-progress-native::-webkit-progress-value { background: var(--tr-accent); }
+.tr-progress-native::-moz-progress-bar { background: var(--tr-accent); }
+
+/* --- Meter: lit cells, with marks for the thresholds --- */
+
+.tr-meter { --tr-t: var(--tr-tone, var(--tr-accent)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.tr-meter__row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.tr-meter__value { font: 1rem/1.3 var(--tr-font-mono); color: var(--tr-t); }
+.tr-meter__track { position: relative; height: 16px; }
+.tr-meter__cells, .tr-meter__fill { position: absolute; inset: 0; mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 9px); }
+.tr-meter__cells { background: var(--tr-hairline); }
+.tr-meter__fill { background: var(--tr-t); clip-path: inset(0 calc(100% - var(--tr-value, 0) * 100%) 0 0); transition: clip-path var(--tr-slow) var(--tr-ease); }
+.tr-meter__marks { position: relative; height: 1.5em; font: 0.8125rem/1.5 var(--tr-font-mono); color: var(--tr-muted); }
+.tr-meter__mark { position: absolute; left: calc(var(--tr-at) * 100%); translate: -50% 0; white-space: nowrap; }
+.tr-meter__mark::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 2px; height: 26px; margin-bottom: 0; background: var(--tr-ink); }
+.tr-meter__mark[data-current="true"] { color: var(--tr-ink); }
+
+/* --- Spinner: two arcs of a disc --- */
+
+.tr-spinner { --tr-t: var(--tr-tone, var(--tr-accent)); position: relative; display: inline-block; flex: none; width: var(--tr-size, 20px); aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--tr-hairline); border-top-color: var(--tr-t); border-right-color: var(--tr-t); animation: tr-spin 900ms linear infinite; }
+.tr-spinner::after { content: ""; position: absolute; inset: 18%; border-radius: 50%; border: 1px solid transparent; border-left-color: var(--tr-ink); }
+
+/* --- Skeleton --- */
+
+.tr-skeleton { display: grid; gap: 10px; }
+.tr-skeleton__line { position: relative; height: 0.85em; overflow: hidden; background: var(--tr-hairline); }
+.tr-skeleton__line::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 25%; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--tr-accent) 40%, transparent)); animation: tr-sweep calc(var(--tr-beat) * 3) linear infinite; }
+
+/* --- Empty state --- */
+
+.tr-empty { --tr-line: var(--tr-hairline); display: grid; justify-items: start; gap: 8px; padding: 24px; border: 1px dashed var(--tr-line); color: var(--tr-muted); }
+.tr-empty__title { font-size: 1.125rem; font-weight: 600; color: var(--tr-ink); }
+.tr-empty :where(ul) { padding-left: 1.2em; }

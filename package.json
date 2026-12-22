@@ -1,0 +1,81 @@
+{
+  "name": "@bee-san/tron-ui",
+  "version": "0.1.0",
+  "description": "Tron Legacy styled React components for alarms, telemetry and control rooms, with a plain CSS file underneath",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://bee-san.github.io/tron-ui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bee-san/tron-ui.git"
+  },
+  "bugs": "https://github.com/bee-san/tron-ui/issues",
+  "keywords": [
+    "react",
+    "components",
+    "tron",
+    "tron-legacy",
+    "dashboard",
+    "telemetry",
+    "css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tron.css": "./dist/tron.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "build": "npm run build:lib && npm run build:site",
+    "build:lib": "vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/build-css.mjs dist",
+    "build:site": "vite build && vite build --ssr entry-server.tsx --outDir ../dist-ssr && node scripts/prerender.mjs && node scripts/build-css.mjs dist-site && node scripts/build-registry.mjs dist-site/r",
+    "serve": "node scripts/serve.mjs",
+    "e2e": "node scripts/e2e.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "axe-core": "^4.14.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "jsdom": "^31.3.0",
+    "puppeteer-core": "^26.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "6.0",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
